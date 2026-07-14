@@ -1,0 +1,50 @@
+package com.onlinestore.dto;
+
+public class CartItemDto {
+
+    private Long id;
+    private ProductDto product;
+    private Integer quantity;
+    private Boolean isSaveForLater;
+
+    public CartItemDto() {}
+
+    public CartItemDto(Long id, ProductDto product, Integer quantity, Boolean isSaveForLater) {
+        this.id = id;
+        this.product = product;
+        this.quantity = quantity;
+        this.isSaveForLater = isSaveForLater;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public ProductDto getProduct() {
+        return product;
+    }
+
+    public void setProduct(ProductDto product) {
+        this.product = product;
+    }
+
+    public Integer getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(Integer quantity) {
+        this.quantity = quantity;
+    }
+
+    public Boolean getIsSaveForLater() {
+        return isSaveForLater;
+    }
+
+    public void setIsSaveForLater(Boolean saveForLater) {
+        isSaveForLater = saveForLater;
+    }
+}

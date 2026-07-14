@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${product.name}">Product Details</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <div class="navbar">
+        <div>Welcome, <span th:text="${user.username}">User</span>!</div>
+        <div>
+            <a th:href="@{/}">Home</a>
+            <a th:href="@{/cart}">My Account (Cart & Orders)</a>
+            <a th:href="@{/logout}">Logout</a>
+        </div>
+    </div>
+
+    <div class="details-container">
+        <div class="details-top">
+            <div class="details-image">
+                <span>Product Image</span>
+            </div>
+            <div class="details-info">
+                <h2 th:text="${product.name}">Product Name</h2>
+                <p class="desc" th:text="${product.shortDescription}">Short description</p>
+                
+                <p class="price">
+                    <span th:if="${product.isOnSale}" style="text-decoration: line-through; color: #999; font-size: 16px; margin-right: 8px;" th:text="${'$' + product.price}"></span>
+                    <span th:text="${'$' + (product.isOnSale ? product.salePrice : product.price)}">$49.99</span>
+                </p>
+
+                <div class="actions">
+                    <form th:action="@{/cart/add}" method="post" style="display: inline-block;">
+                        <input type="hidden" name="productId" th:value="${product.id}">
+                        <button type="submit" class="btn">Add to Cart</button>
+                    </form>
+                    <form th:action="@{/cart/add}" method="post" style="display: inline-block;">
+                        <input type="hidden" name="productId" th:value="${product.id}">
+                        <input type="hidden" name="buyNow" value="true">
+                        <button type="submit" class="btn">Buy Now</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="details-bottom">
+            <h3>Product Description</h3>
+            <p th:text="${product.description}">Detailed description of the product...</p>
+        </div>
+    </div>
+
+    <footer>
+        © 2026 Online Store. All rights reserved.
+    </footer>
+</body>
+</html>

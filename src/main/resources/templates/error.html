@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Error</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <div class="auth-container" style="width: 500px; margin-top: 150px;">
+        <h2>An Error Occurred</h2>
+        <div class="error-message" th:text="${errorMessage}">
+            Error details will be displayed here.
+        </div>
+        <a th:href="@{/}" class="btn" style="margin-top: 20px; display: inline-block;">Go Back Home</a>
+    </div>
+</body>
+</html>

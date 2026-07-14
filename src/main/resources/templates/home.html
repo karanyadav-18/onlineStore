@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Online Store</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <div class="navbar">
+        <div>Welcome, <span th:text="${user.username}">User</span>!</div>
+        <div>
+            <a th:href="@{/}">Home</a>
+            <a th:href="@{/cart}">My Account (Cart & Orders)</a>
+            <a th:href="@{/logout}">Logout</a>
+        </div>
+    </div>
+
+    <header>
+        <h1>Welcome to Our Online Store</h1>
+        <div class="search-container">
+            <form th:action="@{/}" method="get">
+                <input type="text" name="search" th:value="${searchQuery}" placeholder="Search for products...">
+            </form>
+        </div>
+    </header>
+
+    <div class="promo-banner">
+        Big Sale! Up to 50% off on selected items!
+    </div>
+
+    <div class="category-nav">
+        <a th:href="@{/}" th:classappend="${activeCategory == null && searchQuery == null} ? 'active'">All</a>
+        <a th:href="@{/(category='Electronics')}" th:classappend="${activeCategory == 'Electronics'} ? 'active'">Electronics</a>
+        <a th:href="@{/(category='Clothing')}" th:classappend="${activeCategory == 'Clothing'} ? 'active'">Clothing</a>
+        <a th:href="@{/(category='Home & Kitchen')}" th:classappend="${activeCategory == 'Home & Kitchen'} ? 'active'">Home & Kitchen</a>
+        <a th:href="@{/(category='Sports')}" th:classappend="${activeCategory == 'Sports'} ? 'active'">Sports</a>
+    </div>
+
+    <div class="products-grid">
+        <div class="product-card" th:each="product : ${products}">
+            <a th:href="@{/product/{id}(id=${product.id})}" style="text-decoration: none; color: inherit;">
+                <div class="image-placeholder">
+                    <span>Product Image</span>
+                </div>
+                <h3 th:text="${product.name}">Product Name</h3>
+                <p class="description" th:text="${product.shortDescription}">Short description</p>
+                
+                <!-- Display sale price if applicable -->
+                <p class="price">
+                    <span th:if="${product.isOnSale}" style="text-decoration: line-through; color: #999; font-size: 13px; margin-right: 5px;" th:text="${'$' + product.price}"></span>
+                    <span th:text="${'$' + (product.isOnSale ? product.salePrice : product.price)}">Price</span>
+                </p>
+            </a>
+            
+            <form th:action="@{/cart/add}" method="post">
+                <input type="hidden" name="productId" th:value="${product.id}">
+                <button type="submit" class="btn">Add to Cart</button>
+            </form>
+        </div>
+        <div th:if="${products.isEmpty()}" style="margin: 40px auto; text-align: center; color: #777;">
+            No products found.
+        </div>
+    </div>
+
+    <footer>
+        © 2026 Online Store. All rights reserved.
+    </footer>
+</body>
+</html>

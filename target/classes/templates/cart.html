@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>My Account</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <div class="navbar">
+        <div>Welcome, <span th:text="${user.username}">User</span>!</div>
+        <div>
+            <a th:href="@{/}">Home</a>
+            <a th:href="@{/cart}">My Account (Cart & Orders)</a>
+            <a th:href="@{/logout}">Logout</a>
+        </div>
+    </div>
+
+    <div class="account-container">
+        <h2>My Account</h2>
+
+        <div th:if="${param.checkoutSuccess}" class="success-message">Checkout successful! Your order has been placed.</div>
+        <div th:if="${param.error}" class="error-message" th:text="${param.error}"></div>
+
+        <!-- My Orders Section -->
+        <div class="section-title">My Orders</div>
+        <div th:if="${orders.isEmpty()}" style="padding: 10px 0; color: #777; font-size: 14px;">
+            You have not placed any orders yet.
+        </div>
+        <div th:each="order : ${orders}">
+            <div class="order-item-row" th:each="item : ${order.orderItems}">
+                <div class="item-img">
+                    <span>Product Image</span>
+                </div>
+                <div class="item-name">
+                    <span th:text="${item.product.name} + ' - Ordered on ' + ${#temporals.format(order.orderDate, 'dd/MM/yyyy')}">Product Name - Ordered on Date</span>
+                </div>
+                <div class="order-status" th:text="'Status: ' + ${order.status}">
+                    Status: Delivered
+                </div>
+            </div>
+        </div>
+
+        <!-- My Cart Section -->
+        <div class="section-title">My Cart</div>
+        <div th:if="${cartItems.isEmpty()}" style="padding: 20px 0; color: #777; font-size: 14px; text-align: center;">
+            Your cart is empty.
+        </div>
+        <div class="cart-item-row" th:each="item : ${cartItems}">
+            <div class="item-img">
+                <span>Product Image</span>
+            </div>
+            <div class="item-name" th:text="${item.product.name}">
+                Product Name
+            </div>
+            <div class="cart-actions">
+                <a th:href="@{/cart/remove/{id}(id=${item.id})}" class="btn">Remove</a>
+                <a th:href="@{/cart/save-later/{id}(id=${item.id})}" class="btn">Save for Later</a>
+            </div>
+        </div>
+
+        <!-- Saved for Later Section -->
+        <div th:if="${!savedItems.isEmpty()}">
+            <div class="section-title">Saved for Later</div>
+            <div class="cart-item-row" th:each="item : ${savedItems}">
+                <div class="item-img">
+                    <span>Product Image</span>
+                </div>
+                <div class="item-name" th:text="${item.product.name}">
+                    Product Name
+                </div>
+                <div class="cart-actions">
+                    <a th:href="@{/cart/remove/{id}(id=${item.id})}" class="btn">Remove</a>
+                    <a th:href="@{/cart/move-to-cart/{id}(id=${item.id})}" class="btn">Move to Cart</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cart Total & Checkout -->
+        <div class="cart-footer" th:if="${!cartItems.isEmpty()}">
+            <div class="total">
+                Total: <span th:text="${'$' + #numbers.formatDecimal(total, 1, 2)}">$0.00</span>
+            </div>
+            <form th:action="@{/checkout}" method="post">
+                <button type="submit" class="btn">Proceed to Checkout</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        © 2026 Online Store. All rights reserved.
+    </footer>
+</body>
+</html>
